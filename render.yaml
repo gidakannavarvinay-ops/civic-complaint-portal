@@ -29,4 +29,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        value: https://civic-complaint-backend.onrender.com/api
+        value: https://civic-complaint-backend-mcue.onrender.com/api
