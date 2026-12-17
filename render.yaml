@@ -3,7 +3,7 @@ services:
     name: civic-complaint-backend
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build --workspace=shared && npm run build --workspace=backend
+    buildCommand: HUSKY=0 npm install --include=dev && npm run build --workspace=shared && npm run build --workspace=backend
     startCommand: npm run start --workspace=backend
     healthCheckPath: /api/health
     envVars:
@@ -21,7 +21,7 @@ services:
   - type: web
     name: civic-complaint-frontend
     runtime: static
-    buildCommand: npm install && npm run build --workspace=shared && npm run build --workspace=frontend
+    buildCommand: HUSKY=0 npm install --include=dev && npm run build --workspace=shared && npm run build --workspace=frontend
     staticPublishPath: frontend/dist
     routes:
       - type: rewrite
