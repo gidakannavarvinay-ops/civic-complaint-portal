@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: civic-complaint-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=shared && npm run build --workspace=backend
+    startCommand: npm run start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REFRESH_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: cron
+    name: civic-sla-escalation-cron
+    runtime: node
+    schedule: '*/30 * * * *'
+    buildCommand: npm install && npm run build --workspace=shared && npm run build --workspace=backend
+    startCommand: npm run cron:sla --workspace=backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
